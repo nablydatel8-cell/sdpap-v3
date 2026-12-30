@@ -5,10 +5,15 @@
 - [Главная страница](https://verbose-broccoli-4qxxj4w6p7xhxjq-8000.app.github.dev)
 - [Manifest JSON](https://verbose-broccoli-4qxxj4w6p7xhxjq-8000.app.github.dev/manifest.json)
 
+## Поддержка проекта
+
+После активации GitHub Sponsors поддержать развитие SDPAP-v3 можно будет через Sponsor-кнопку репозитория.
+Средства планируются направлять на независимый аудит, тестирование и развитие публичного интерфейса.
+
 ## Forensic Audit: Herbo / Herøy to BI Oslo Infrastructure Transition
 
 **Назначение:** сохранение и проверка криптографических отпечатков артефактов
-**Время сборки (UTC):** `2026-12-30T03:58:07.453937Z`
+**Время сборки (UTC):** `2026-12-30T04:10:33.784071Z`
 **Merkle Root (Корневой хэш):** `5f08e75ef67d08bf70c9bbef1a8a513aa9b9d041e54b34e558b849cd25b3b6c4`
 **Всего доказательных артефактов:** `24`
 
