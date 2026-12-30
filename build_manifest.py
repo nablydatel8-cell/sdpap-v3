@@ -127,6 +127,8 @@ def generate_readme(data: dict) -> str:
         "```bash",
         "python3 build_manifest.py",
         "python3 verify.py",
+        "python3 -m unittest discover -s tests -v",
+        "python3 simulate_protocol.py",
         "```",
     ])
     return "\n".join(lines) + "\n"

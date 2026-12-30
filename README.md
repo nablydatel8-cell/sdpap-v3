@@ -14,7 +14,7 @@
 ## Forensic Audit: Herbo / Herøy to BI Oslo Infrastructure Transition
 
 **Назначение:** сохранение и проверка криптографических отпечатков артефактов
-**Время сборки (UTC):** `2026-12-30T04:40:47.497213Z`
+**Время сборки (UTC):** `2026-12-30T08:07:40.971114Z`
 **Merkle Root (Корневой хэш):** `9ade69907ecd5cdf53d3f65b0dfdd4c52dbec29f54e6d82c827eaff24e2a599d`
 **Всего доказательных артефактов:** `25`
 
@@ -58,4 +58,6 @@ SHA-256 и Merkle Root подтверждают целостность и неи
 ```bash
 python3 build_manifest.py
 python3 verify.py
+python3 -m unittest discover -s tests -v
+python3 simulate_protocol.py
 ```
