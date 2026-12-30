@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import hashlib
 import json
+import argparse
 from pathlib import Path
 
 
@@ -31,10 +32,16 @@ def verify_manifest() -> bool:
         print("FAIL: manifest has no generated artifact list")
         return False
 
+    expected_count = data.get("episode_metadata", {}).get("total_artifacts")
+    if expected_count != len(artifacts):
+        print("FAIL: artifact count mismatch")
+        return False
+
     verified = 0
     for item in artifacts:
         relative_path = item.get("relative_path")
         expected_hash = item.get("sha256")
+        expected_size = item.get("size_bytes")
         file_path = Path(relative_path)
         if not file_path.is_file():
             print(f"FAIL: missing artifact: {relative_path}")
@@ -43,11 +50,44 @@ def verify_manifest() -> bool:
         if actual_hash != expected_hash:
             print(f"FAIL: hash mismatch: {relative_path}")
             return False
+        if file_path.stat().st_size != expected_size:
+            print(f"FAIL: size mismatch: {relative_path}")
+            return False
         verified += 1
+
+    current_level = sorted(
+        item["sha256"] for item in artifacts if isinstance(item.get("sha256"), str)
+    )
+    while len(current_level) > 1:
+        if len(current_level) % 2:
+            current_level.append(current_level[-1])
+        current_level = [
+            hashlib.sha256(
+                (current_level[index] + current_level[index + 1]).encode("utf-8")
+            ).hexdigest()
+            for index in range(0, len(current_level), 2)
+        ]
+
+    actual_root = current_level[0] if current_level else hashlib.sha256(b"").hexdigest()
+    expected_root = data.get("episode_metadata", {}).get("merkle_root")
+    if actual_root != expected_root:
+        print("FAIL: Merkle root mismatch")
+        return False
 
     print(f"PASS: {verified} artifacts verified")
     return True
 
 
+def main() -> int:
+    global MANIFEST
+
+    parser = argparse.ArgumentParser(description="Verify an SDPAP evidence manifest")
+    parser.add_argument("--manifest", type=Path, default=MANIFEST)
+    args = parser.parse_args()
+
+    MANIFEST = args.manifest
+    return 0 if verify_manifest() else 1
+
+
 if __name__ == "__main__":
-    raise SystemExit(0 if verify_manifest() else 1)
+    raise SystemExit(main())

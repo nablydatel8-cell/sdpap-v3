@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import hashlib
 import json
+import argparse
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -10,6 +11,9 @@ EPISODE_TITLE = "Forensic Audit: Herbo / Herøy to BI Oslo Infrastructure Transi
 EVIDENCE_DIR = Path("./evidence")
 OUTPUT_MANIFEST = Path("./manifest.json")
 OUTPUT_README = Path("./README.md")
+
+GENERATED_FILES = {OUTPUT_MANIFEST.name, OUTPUT_README.name}
+EVIDENCE_EXTENSIONS = {".eml", ".pdf", ".md", ".txt"}
 
 
 def calculate_sha256(file_path: Path) -> str:
@@ -43,11 +47,11 @@ def build_manifest() -> dict:
         candidates = sorted(
             path
             for path in Path(".").iterdir()
-            if path.is_file() and path.suffix.lower() in {".eml", ".pdf", ".md", ".txt"}
+            if path.is_file() and path.suffix.lower() in EVIDENCE_EXTENSIONS
         )
 
     for file_path in candidates:
-        if not file_path.is_file() or file_path.name == "README.md":
+        if not file_path.is_file() or file_path.name in GENERATED_FILES:
             continue
         artifacts.append({
             "relative_path": file_path.as_posix(),
@@ -66,21 +70,26 @@ def build_manifest() -> dict:
             "total_artifacts": len(artifacts),
         },
         "artifacts": artifacts,
-        "status": "FINAL_IMMUTABLE_ANCHOR",
+        "status": "GENERATED_INTEGRITY_MANIFEST",
     }
 
 
 def generate_readme(data: dict) -> str:
     meta = data["episode_metadata"]
     lines = [
-        f"# SDPAP-v3 Audit Log: {meta['episode_id']}",
+        "# SDPAP-v3: Integrity Manifest",
         "",
         f"## {meta['title']}",
         "",
-        "**Системный статус:** Immutable Audit Record",
+        "**Назначение:** сохранение и проверка криптографических отпечатков артефактов",
         f"**Время сборки (UTC):** `{meta['timestamp_utc']}`",
         f"**Merkle Root (Корневой хэш):** `{meta['merkle_root']}`",
         f"**Всего доказательных артефактов:** `{meta['total_artifacts']}`",
+        "",
+        "## Ограничение",
+        "",
+        "SHA-256 и Merkle Root подтверждают целостность и неизменность файлов.",
+        "Они сами по себе не подтверждают достоверность утверждений или фактографическую правоту.",
         "",
         "## Реестр криптографических отпечатков артефактов (SHA-256)",
         "",
@@ -105,6 +114,18 @@ def generate_readme(data: dict) -> str:
 
 
 def main() -> int:
+    global EVIDENCE_DIR, OUTPUT_MANIFEST, OUTPUT_README
+
+    parser = argparse.ArgumentParser(description="Create an SDPAP evidence manifest")
+    parser.add_argument("--evidence", type=Path, default=EVIDENCE_DIR)
+    parser.add_argument("--manifest", type=Path, default=OUTPUT_MANIFEST)
+    parser.add_argument("--readme", type=Path, default=OUTPUT_README)
+    args = parser.parse_args()
+
+    EVIDENCE_DIR = args.evidence
+    OUTPUT_MANIFEST = args.manifest
+    OUTPUT_README = args.readme
+
     try:
         data = build_manifest()
         OUTPUT_MANIFEST.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

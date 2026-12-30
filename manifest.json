@@ -3,7 +3,7 @@
   "episode_metadata": {
     "episode_id": "EP-2026-HEROY-BI-001",
     "title": "Forensic Audit: Herbo / Herøy to BI Oslo Infrastructure Transition",
-    "timestamp_utc": "2026-12-30T03:42:24.824805Z",
+    "timestamp_utc": "2026-12-30T03:51:54.172344Z",
     "merkle_root": "5f08e75ef67d08bf70c9bbef1a8a513aa9b9d041e54b34e558b849cd25b3b6c4",
     "total_artifacts": 24
   },
@@ -153,5 +153,5 @@
       "sha256": "abaa0aac58f8c773f1109af0659492bbe383707d54592ee503a50fc7c780ead0"
     }
   ],
-  "status": "FINAL_IMMUTABLE_ANCHOR"
+  "status": "GENERATED_INTEGRITY_MANIFEST"
 }
