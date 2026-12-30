@@ -5,69 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SDPAP: просмотр камеры</title>
   <style>
-    body { max-width: 960px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; }
-    video { width: 100%; max-height: 70vh; border-radius: 8px; background: #111; }
-    button, select { margin: 0.5rem 0.5rem 0.5rem 0; padding: 0.6rem 0.9rem; }
-    #status { min-height: 1.5rem; }
+    * { box-sizing: border-box; }
+    body { max-width: 720px; margin: 0 auto; padding: 1rem; font-family: sans-serif; text-align: center; }
+    video { width: 100%; max-height: 72vh; border-radius: 12px; background: #111; }
+    button { width: 100%; min-height: 64px; margin-bottom: 1rem; border: 0; border-radius: 12px;
+             background: #1769aa; color: white; font-size: 1.25rem; }
+    button.off { background: #9a2d2d; }
+    #status { min-height: 1.5rem; font-size: 1.05rem; }
   </style>
 </head>
 <body>
   <h1>Просмотр камеры</h1>
-  <p>Видео показывается только в этом браузере и не отправляется на сервер.</p>
-  <div>
-    <label for="camera">Камера:</label>
-    <select id="camera"></select>
-  </div>
-  <div>
-    <button id="start" type="button">Включить камеру</button>
-    <button id="stop" type="button" disabled>Выключить</button>
-  </div>
+  <button id="toggle" type="button">Показать камеру</button>
   <p id="status" role="status"></p>
   <video id="preview" autoplay playsinline muted></video>
 
   <script>
-    const camera = document.querySelector("#camera");
     const preview = document.querySelector("#preview");
     const status = document.querySelector("#status");
-    const start = document.querySelector("#start");
-    const stop = document.querySelector("#stop");
+    const toggle = document.querySelector("#toggle");
     let stream;
-
-    async function listCameras() {
-      const devices = await navigator.mediaDevices.enumerateDevices();
-      camera.replaceChildren();
-      for (const device of devices) {
-        if (device.kind !== "videoinput") continue;
-        const option = document.createElement("option");
-        option.value = device.deviceId;
-        option.textContent = device.label || "Камера";
-        camera.append(option);
-      }
-    }
 
     async function startCamera() {
       if (!navigator.mediaDevices?.getUserMedia) {
-        status.textContent = "Доступ к камере не поддерживается этим браузером.";
+        status.textContent = "Откройте эту страницу в Chrome или Safari.";
         return;
       }
 
       try {
-        const selectedId = camera.value;
-        const constraints = {
-          video: selectedId
-            ? { deviceId: { exact: selectedId }, width: { ideal: 1280 }, height: { ideal: 720 } }
-            : { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } },
+        status.textContent = "Разрешите доступ к камере.";
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } },
           audio: false
-        };
-        stream = await navigator.mediaDevices.getUserMedia(constraints);
+        });
         preview.srcObject = stream;
         await preview.play();
-        stop.disabled = false;
-        start.disabled = true;
         status.textContent = "Камера включена.";
-        await listCameras();
+        toggle.textContent = "Выключить";
+        toggle.classList.add("off");
       } catch (error) {
-        status.textContent = `Не удалось включить камеру: ${error.name}. Разрешите доступ в настройках браузера.`;
+        status.textContent = "Нажмите на значок камеры рядом с адресом и разрешите доступ.";
       }
     }
 
@@ -75,19 +52,12 @@
       for (const track of stream?.getTracks() || []) track.stop();
       preview.srcObject = null;
       stream = undefined;
-      stop.disabled = true;
-      start.disabled = false;
+      toggle.textContent = "Показать камеру";
+      toggle.classList.remove("off");
       status.textContent = "Камера выключена.";
     }
 
-    start.addEventListener("click", startCamera);
-    stop.addEventListener("click", stopCamera);
-    camera.addEventListener("change", () => {
-      if (stream) {
-        stopCamera();
-        startCamera();
-      }
-    });
+    toggle.addEventListener("click", () => stream ? stopCamera() : startCamera());
     window.addEventListener("beforeunload", stopCamera);
   </script>
 </body>
