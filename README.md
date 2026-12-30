@@ -4,6 +4,7 @@
 
 - [Главная страница](https://verbose-broccoli-4qxxj4w6p7xhxjq-8000.app.github.dev)
 - [Manifest JSON](https://verbose-broccoli-4qxxj4w6p7xhxjq-8000.app.github.dev/manifest.json)
+- [Просмотр камеры](https://verbose-broccoli-4qxxj4w6p7xhxjq-8000.app.github.dev/camera.html)
 
 ## Поддержка проекта
 
@@ -13,7 +14,7 @@
 ## Forensic Audit: Herbo / Herøy to BI Oslo Infrastructure Transition
 
 **Назначение:** сохранение и проверка криптографических отпечатков артефактов
-**Время сборки (UTC):** `2026-12-30T04:21:38.258051Z`
+**Время сборки (UTC):** `2026-12-30T04:40:47.497213Z`
 **Merkle Root (Корневой хэш):** `9ade69907ecd5cdf53d3f65b0dfdd4c52dbec29f54e6d82c827eaff24e2a599d`
 **Всего доказательных артефактов:** `25`
 
