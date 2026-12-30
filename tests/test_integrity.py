@@ -30,7 +30,7 @@ class IntegrityTests(unittest.TestCase):
 
         self.assertEqual(data["episode_metadata"]["total_artifacts"], 2)
         for artifact in data["artifacts"]:
-            path = Path(artifact["relative_path"])
+            path = self.root / artifact["relative_path"]
             self.assertEqual(path.stat().st_size, artifact["size_bytes"])
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), artifact["sha256"])
 
@@ -63,6 +63,28 @@ class IntegrityTests(unittest.TestCase):
             build_manifest.compute_merkle_root([]),
             hashlib.sha256(b"").hexdigest(),
         )
+
+    def test_verifier_rejects_absolute_and_outside_paths(self):
+        data = {
+            "episode_metadata": {
+                "total_artifacts": 1,
+                "merkle_root": hashlib.sha256(b"").hexdigest(),
+            },
+            "artifacts": [{
+                "relative_path": str(Path(self.tempdir.name) / "outside.pdf"),
+                "size_bytes": 1,
+                "sha256": hashlib.sha256(b"x").hexdigest(),
+            }],
+        }
+        manifest_path = self.root / "manifest.json"
+        manifest_path.write_text(json.dumps(data), encoding="utf-8")
+
+        old_manifest = verify.MANIFEST
+        verify.MANIFEST = manifest_path
+        try:
+            self.assertFalse(verify.verify_manifest())
+        finally:
+            verify.MANIFEST = old_manifest
 
 
 if __name__ == "__main__":

@@ -13,9 +13,9 @@
 ## Forensic Audit: Herbo / Herøy to BI Oslo Infrastructure Transition
 
 **Назначение:** сохранение и проверка криптографических отпечатков артефактов
-**Время сборки (UTC):** `2026-12-30T04:10:33.784071Z`
-**Merkle Root (Корневой хэш):** `5f08e75ef67d08bf70c9bbef1a8a513aa9b9d041e54b34e558b849cd25b3b6c4`
-**Всего доказательных артефактов:** `24`
+**Время сборки (UTC):** `2026-12-30T04:21:38.258051Z`
+**Merkle Root (Корневой хэш):** `9ade69907ecd5cdf53d3f65b0dfdd4c52dbec29f54e6d82c827eaff24e2a599d`
+**Всего доказательных артефактов:** `25`
 
 ## Ограничение
 
@@ -26,6 +26,7 @@ SHA-256 и Merkle Root подтверждают целостность и неи
 
 | Относительный путь | Имя файла | Размер (Bytes) | SHA-256 Контрольная сумма |
 | :--- | :--- | ---: | :--- |
+| `PROTOCOL.md` | `PROTOCOL.md` | 2765 | `9de6b02dbf888565f013a1687e2ff918c6b7e73374fb9f62e1bc8939a0a932a5` |
 | `Protoklizhranilicha.eml` | `Protoklizhranilicha.eml` | 48050 | `78c27101eabd68476c6db0d45d2cb7fa981ea727802e0ea698df6c141f02f0b3` |
 | `Prøvesvar - sundhed.dk.pdf` | `Prøvesvar - sundhed.dk.pdf` | 61445 | `b766d3d6b3ac232c9a56b91a6beb7a693003e34106109eeb313adb336b2aadba` |
 | `SDPAP_PQ_v4_PUBLIC_PROOF_BLOCK_4096.md` | `SDPAP_PQ_v4_PUBLIC_PROOF_BLOCK_4096.md` | 760 | `cb13ff3af0b3e1034609d9b21e6ddf4822dab958177dbf0db785686752b31310` |

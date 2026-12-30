@@ -2,6 +2,7 @@
 import hashlib
 import json
 import argparse
+import os
 from pathlib import Path
 
 
@@ -38,11 +39,24 @@ def verify_manifest() -> bool:
         return False
 
     verified = 0
+    archive_root = MANIFEST.resolve().parent
     for item in artifacts:
         relative_path = item.get("relative_path")
         expected_hash = item.get("sha256")
         expected_size = item.get("size_bytes")
-        file_path = Path(relative_path)
+        if not isinstance(relative_path, str):
+            print("FAIL: invalid relative artifact path")
+            return False
+        path = Path(relative_path)
+        if path.is_absolute():
+            print(f"FAIL: absolute artifact path: {relative_path}")
+            return False
+        file_path = (archive_root / path).resolve()
+        try:
+            file_path.relative_to(archive_root)
+        except ValueError:
+            print(f"FAIL: artifact outside archive boundary: {relative_path}")
+            return False
         if not file_path.is_file():
             print(f"FAIL: missing artifact: {relative_path}")
             return False

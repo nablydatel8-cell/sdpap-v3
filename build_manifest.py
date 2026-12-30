@@ -53,8 +53,16 @@ def build_manifest() -> dict:
     for file_path in candidates:
         if not file_path.is_file() or file_path.name in GENERATED_FILES:
             continue
+        resolved_file = file_path.resolve()
+        try:
+            relative_path = resolved_file.relative_to(Path(".").resolve()).as_posix()
+        except ValueError:
+            try:
+                relative_path = resolved_file.relative_to(EVIDENCE_DIR.resolve().parent).as_posix()
+            except ValueError:
+                relative_path = resolved_file.as_posix()
         artifacts.append({
-            "relative_path": file_path.as_posix(),
+            "relative_path": relative_path,
             "filename": file_path.name,
             "size_bytes": file_path.stat().st_size,
             "sha256": calculate_sha256(file_path),
