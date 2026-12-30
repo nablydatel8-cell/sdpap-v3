@@ -1,81 +1,53 @@
 #!/usr/bin/env python3
 import hashlib
 import json
-from datetime import datetime, timezone
 from pathlib import Path
 
-# --- КОНФИГУРАЦИЯ ЭПИЗОДА SDPAP-V3 ---
-EPISODE_ID = "EP-2026-HEROY-BI-001"
-EPISODE_TITLE = "Forensic Audit: Herbo / Herøy to BI Oslo Infrastructure Transition"
-EVIDENCE_DIR = Path("./evidence")
-OUTPUT_MANIFEST = Path("./manifest.json")
-OUTPUT_README = Path("./README.md")
+
+MANIFEST = Path("./manifest.json")
 
 
-def calculate_sha256(file_path: Path) -> str:
-    """Вычисление канонического SHA-256 хэша файла блоками по 64 КБ."""
-    sha256_hash = hashlib.sha256()
-    with open(file_path, "rb") as f:
-        for byte_block in iter(lambda: f.read(65536), b""):
-            sha256_hash.update(byte_block)
-    return sha256_hash.hexdigest()
+def sha256(file_path: Path) -> str:
+    digest = hashlib.sha256()
+    with file_path.open("rb") as artifact:
+        for block in iter(lambda: artifact.read(65536), b""):
+            digest.update(block)
+    return digest.hexdigest()
 
 
-def compute_merkle_root(hashes: list[str]) -> str:
-    """Расчет Merkle Root из списка SHA-256 хэшей артефактов."""
-    if not hashes:
-        return hashlib.sha256(b"").hexdigest()
+def verify_manifest() -> bool:
+    if not MANIFEST.is_file():
+        print(f"FAIL: manifest not found: {MANIFEST}")
+        return False
 
-    current_level = sorted(hashes)
-    while len(current_level) > 1:
-        if len(current_level) % 2 != 0:
-            current_level.append(current_level[-1])
+    try:
+        data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        print(f"FAIL: invalid manifest: {error}")
+        return False
 
-        next_level = []
-        for i in range(0, len(current_level), 2):
-            combined = current_level[i] + current_level[i + 1]
-            next_level.append(hashlib.sha256(combined.encode("utf-8")).hexdigest())
-        current_level = next_level
+    artifacts = data.get("artifacts")
+    if not isinstance(artifacts, list):
+        print("FAIL: manifest has no generated artifact list")
+        return False
 
-    return current_level[0]
+    verified = 0
+    for item in artifacts:
+        relative_path = item.get("relative_path")
+        expected_hash = item.get("sha256")
+        file_path = Path(relative_path)
+        if not file_path.is_file():
+            print(f"FAIL: missing artifact: {relative_path}")
+            return False
+        actual_hash = sha256(file_path)
+        if actual_hash != expected_hash:
+            print(f"FAIL: hash mismatch: {relative_path}")
+            return False
+        verified += 1
+
+    print(f"PASS: {verified} artifacts verified")
+    return True
 
 
-def generate_readme(data: dict) -> str:
-    """Генерация автономного отчета в формате Markdown."""
-    meta = data["episode_metadata"]
-    readme_content = f"""# SDPAP-v3 Audit Log: {meta['episode_id']}
-
-## {meta['title']}
-
-**Системный статус:** Immutable Audit Record  
-**Время сборки (UTC):** `{meta['timestamp_utc']}`  
-**Merkle Root (Корневой хэш):** `{meta['merkle_root']}`  
-**Всего доказательных артефактов:** `{meta['total_artifacts']}`  
-
----
-
-### 1. Субъекты и институциональные связи
-
-* **Субъект:** Анастасия Гайдай (*Anastasiia Haidai*)
-* **Первичный узел:** *Herbo* / *Herøy Kommune* (Нурланн, Норвегия) — фиксация увольнения/выхода в 2024 г.
-* **Вторичный узел:** *BI Norwegian Business School* / *AI Mission Hub* (Осло, Норвегия) — должность *Care and Support Coordinator* (август 2026 г.).
-
----
-
-### 2. Реестр криптографических отпечатков артефактов (SHA-256)
-
-| Относительный путь | Имя файла | Размер (Bytes) | SHA-256 Контрольная сумма |
-| :--- | :--- | :--- | :--- |
-"""
-    for item in data["artifacts"]:
-        readme_content += f"| `{item['relative_path']}` | `{item['filename']}` | {item['size_bytes']} | `{item['sha256']}` |\n"
-
-    readme_content += """
----
-
-### 3. Инструкция по независимой проверке (Verification)
-
-Для проверки неизменности и целостности всех файлов запустите локальный скрипт проверки:
-
-```bash
-python3 verify.py
+if __name__ == "__main__":
+    raise SystemExit(0 if verify_manifest() else 1)

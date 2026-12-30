@@ -1,20 +1,157 @@
 {
   "project": "SDPAP-V3",
-  "version": "3.0.0",
-  "author": "Vadym Makarov",
-  "github_user": "nablyudatel8-cell",
-  "anchor_type": "Proof of Existence & IP Integrity Manifest",
-  "timestamp_utc": "2026-09-20T07:00:00Z",
-  "license": "MIT / Public Domain Gift",
-  "integrity_scope": {
-    "core_scripts": [
-      "build_manifest.py",
-      "verify.py",
-      "log.py",
-      "anchor.py"
-    ],
-    "evidence_hash_algorithm": "SHA-256",
-    "domain_gift_status": "PUBLIC_PROOF_UNALTERABLE"
+  "episode_metadata": {
+    "episode_id": "EP-2026-HEROY-BI-001",
+    "title": "Forensic Audit: Herbo / Herøy to BI Oslo Infrastructure Transition",
+    "timestamp_utc": "2026-12-30T03:42:24.824805Z",
+    "merkle_root": "5f08e75ef67d08bf70c9bbef1a8a513aa9b9d041e54b34e558b849cd25b3b6c4",
+    "total_artifacts": 24
   },
+  "artifacts": [
+    {
+      "relative_path": "Protoklizhranilicha.eml",
+      "filename": "Protoklizhranilicha.eml",
+      "size_bytes": 48050,
+      "sha256": "78c27101eabd68476c6db0d45d2cb7fa981ea727802e0ea698df6c141f02f0b3"
+    },
+    {
+      "relative_path": "Prøvesvar - sundhed.dk.pdf",
+      "filename": "Prøvesvar - sundhed.dk.pdf",
+      "size_bytes": 61445,
+      "sha256": "b766d3d6b3ac232c9a56b91a6beb7a693003e34106109eeb313adb336b2aadba"
+    },
+    {
+      "relative_path": "SDPAP_PQ_v4_PUBLIC_PROOF_BLOCK_4096.md",
+      "filename": "SDPAP_PQ_v4_PUBLIC_PROOF_BLOCK_4096.md",
+      "size_bytes": 760,
+      "sha256": "cb13ff3af0b3e1034609d9b21e6ddf4822dab958177dbf0db785686752b31310"
+    },
+    {
+      "relative_path": "SDPAP_V3_KERNEL.pdf",
+      "filename": "SDPAP_V3_KERNEL.pdf",
+      "size_bytes": 163066,
+      "sha256": "d241b05e8c921976849f8d497782f088fb458e5c3d278f619d1993d2fa768b27"
+    },
+    {
+      "relative_path": "artifact-d18423ae.pdf",
+      "filename": "artifact-d18423ae.pdf",
+      "size_bytes": 345577,
+      "sha256": "0674516a7c6a9f99572ce78071c61759cbb9c92aad1905062f209bc0e8832834"
+    },
+    {
+      "relative_path": "artifakt1.eml",
+      "filename": "artifakt1.eml",
+      "size_bytes": 11916,
+      "sha256": "2916dd8ce13ac65c693366227e018ce708fc0c92d7f6ca4d738ed17df5e96295"
+    },
+    {
+      "relative_path": "gemini-code-1789460278905.txt",
+      "filename": "gemini-code-1789460278905.txt",
+      "size_bytes": 81,
+      "sha256": "04000723397e68fa833d70d196b6a937e6c53b0305bf0742c7d10bdc9e078f7c"
+    },
+    {
+      "relative_path": "patent_package_tgp_sdpap (1).pdf",
+      "filename": "patent_package_tgp_sdpap (1).pdf",
+      "size_bytes": 54187,
+      "sha256": "bc4d6be88abbea054b639b1a4a582fd2a30497c3ada4995352e58f061607106d"
+    },
+    {
+      "relative_path": "privetianabludateletomojakkauntdoropogalovatdavajsrazubezlgiisamoobmanaktotiitctotiznaeshobomne.txt",
+      "filename": "privetianabludateletomojakkauntdoropogalovatdavajsrazubezlgiisamoobmanaktotiitctotiznaeshobomne.txt",
+      "size_bytes": 44,
+      "sha256": "7396e0796d170cba3531ca0350ec14f92b8a57943c1d69ec6d353af65c6a80d6"
+    },
+    {
+      "relative_path": "sdpapv3,9.eml",
+      "filename": "sdpapv3,9.eml",
+      "size_bytes": 16454,
+      "sha256": "d8f3b06cdd0c79c99fea5408f9f79ba41fb221a87839e7f979c8ca4dbe3eb1b9"
+    },
+    {
+      "relative_path": "variant-huavez3-2026-09-22.eml",
+      "filename": "variant-huavez3-2026-09-22.eml",
+      "size_bytes": 14705,
+      "sha256": "db0815a23f9385d64b80ba6a434f918c0aa8bd72a08479e71958ba46a1fdbb2c"
+    },
+    {
+      "relative_path": "vstavkaredmi.eml",
+      "filename": "vstavkaredmi.eml",
+      "size_bytes": 7814,
+      "sha256": "9d5742c751446c0ef11ef0a93ac0c57328a2a67754c9a91fe55afe1153afd242"
+    },
+    {
+      "relative_path": "Всеивкомплексе ❤️❤️🔥🔥.eml",
+      "filename": "Всеивкомплексе ❤️❤️🔥🔥.eml",
+      "size_bytes": 577882,
+      "sha256": "146c429c3d61e64e588e92fc0ca9b4787d6c067350cee7e3fdd92fc93a741db6"
+    },
+    {
+      "relative_path": "Оанастасии.eml",
+      "filename": "Оанастасии.eml",
+      "size_bytes": 64838,
+      "sha256": "eef4ecf18fbd0616789141899e2ee5a877b5ff02efa134dc52a342a2204bcc72"
+    },
+    {
+      "relative_path": "Онастасиягайдайдлябиблиотеки.eml",
+      "filename": "Онастасиягайдайдлябиблиотеки.eml",
+      "size_bytes": 82757,
+      "sha256": "05262a28ea725230a601667e517932de31ee038aa2d11abfe27140768084d540"
+    },
+    {
+      "relative_path": "библиотекана6сентября2.eml",
+      "filename": "библиотекана6сентября2.eml",
+      "size_bytes": 16325,
+      "sha256": "0a6e7a60fd80df7c48d994cd8be70ab967853fb2828cc794154efe89ac15cbc7"
+    },
+    {
+      "relative_path": "блокобмена1.eml",
+      "filename": "блокобмена1.eml",
+      "size_bytes": 11556,
+      "sha256": "ed4c87002d3832f5ca149fc91f56bc48ae81258177e13efd815e423716fbd549"
+    },
+    {
+      "relative_path": "блокобмена2.eml",
+      "filename": "блокобмена2.eml",
+      "size_bytes": 9524,
+      "sha256": "6abb50942fb2c8e1b8791ccf507136a37a4dfd61df590a420026ef3c9dc13bb8"
+    },
+    {
+      "relative_path": "длябиблиотеки.eml",
+      "filename": "длябиблиотеки.eml",
+      "size_bytes": 10129,
+      "sha256": "22927aa7b851c854d8b56f122fc731ea98eb265cf61687b9223be75f0b7d86b5"
+    },
+    {
+      "relative_path": "длягитхаботкрытаяверсия.eml",
+      "filename": "длягитхаботкрытаяверсия.eml",
+      "size_bytes": 16742,
+      "sha256": "8e98e4adcfbbb65cd5f98344b53f64e9e23181a958a15290398f1dda7a770ebe"
+    },
+    {
+      "relative_path": "додаток4.eml",
+      "filename": "додаток4.eml",
+      "size_bytes": 11312,
+      "sha256": "9a0d81aa8410d3e13eba927628879dfafd376859e3441b891390dce107bbbe8e"
+    },
+    {
+      "relative_path": "новыйформаткванта (1).eml",
+      "filename": "новыйформаткванта (1).eml",
+      "size_bytes": 14664,
+      "sha256": "bdc5df73b30c822777efd986f910ce206e990eb158957e3f91e487b1f20bc096"
+    },
+    {
+      "relative_path": "новыйформаткванта.eml",
+      "filename": "новыйформаткванта.eml",
+      "size_bytes": 14664,
+      "sha256": "bdc5df73b30c822777efd986f910ce206e990eb158957e3f91e487b1f20bc096"
+    },
+    {
+      "relative_path": "оонастасиифинал2,1библиотека.eml",
+      "filename": "оонастасиифинал2,1библиотека.eml",
+      "size_bytes": 14845,
+      "sha256": "abaa0aac58f8c773f1109af0659492bbe383707d54592ee503a50fc7c780ead0"
+    }
+  ],
   "status": "FINAL_IMMUTABLE_ANCHOR"
 }

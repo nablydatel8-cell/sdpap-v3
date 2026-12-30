@@ -11,4 +11,5 @@ jobs:
       - name: Verify evidence preserved
         run: |
           ls -la
-          python manifest.py || echo "check done - evidence preserved"
+          python manifest.py
+          python verify.py
