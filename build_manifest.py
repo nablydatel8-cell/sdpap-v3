@@ -79,6 +79,11 @@ def generate_readme(data: dict) -> str:
     lines = [
         "# SDPAP-v3: Integrity Manifest",
         "",
+        "## Публичный просмотр",
+        "",
+        "- [Главная страница](https://verbose-broccoli-4qxxj4w6p7xhxjq-8000.app.github.dev)",
+        "- [Manifest JSON](https://verbose-broccoli-4qxxj4w6p7xhxjq-8000.app.github.dev/manifest.json)",
+        "",
         f"## {meta['title']}",
         "",
         "**Назначение:** сохранение и проверка криптографических отпечатков артефактов",

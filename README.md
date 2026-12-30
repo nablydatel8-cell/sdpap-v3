@@ -1,9 +1,14 @@
 # SDPAP-v3: Integrity Manifest
 
+## Публичный просмотр
+
+- [Главная страница](https://verbose-broccoli-4qxxj4w6p7xhxjq-8000.app.github.dev)
+- [Manifest JSON](https://verbose-broccoli-4qxxj4w6p7xhxjq-8000.app.github.dev/manifest.json)
+
 ## Forensic Audit: Herbo / Herøy to BI Oslo Infrastructure Transition
 
 **Назначение:** сохранение и проверка криптографических отпечатков артефактов
-**Время сборки (UTC):** `2026-12-30T03:51:54.172344Z`
+**Время сборки (UTC):** `2026-12-30T03:58:07.453937Z`
 **Merkle Root (Корневой хэш):** `5f08e75ef67d08bf70c9bbef1a8a513aa9b9d041e54b34e558b849cd25b3b6c4`
 **Всего доказательных артефактов:** `24`
 
